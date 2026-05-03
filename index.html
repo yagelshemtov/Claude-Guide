@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Guide — Creative Team</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #fff;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #ebebeb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 52px;
+    z-index: 100;
+  }
+  .nav-logo { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: #888; text-decoration: none; font-size: 13px; transition: color 0.15s; }
+  .nav-links a:hover { color: #1a1a1a; }
+
+  /* LAYOUT */
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 120px 0 72px;
+  }
+  .hero-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+  }
+  .hero p {
+    font-size: 16px;
+    color: #666;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .hero-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-toc a {
+    font-size: 13px;
+    color: #555;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .hero-toc a:hover { border-color: #aaa; color: #1a1a1a; background: #f9f9f9; }
+
+  /* SECTION */
+  .section {
+    padding: 72px 0;
+    border-top: 1px solid #ebebeb;
+  }
+  .section-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+  }
+  .lead {
+    font-size: 15px;
+    color: #666;
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  /* USE CASE CARDS */
+  .use-cases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .uc-card {
+    background: #f9f9f9;
+    border: 1px solid #ebebeb;
+    border-radius: 10px;
+    padding: 18px 16px;
+  }
+  .uc-icon { font-size: 20px; margin-bottom: 10px; }
+  .uc-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #1a1a1a; }
+  .uc-card p { font-size: 12px; color: #777; line-height: 1.55; }
+
+  /* MODEL CARDS */
+  .model-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .model-card {
+    border-radius: 10px;
+    padding: 22px 20px;
+    border: 1px solid #ebebeb;
+  }
+  .model-card.sonnet {
+    background: #f5f2ff;
+    border-color: #ddd5f5;
+  }
+  .model-card.opus {
+    background: #f9f9f9;
+  }
+  .model-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .model-card.sonnet .model-tag { color: #7556A8; }
+  .model-card.opus .model-tag { color: #aaa; }
+  .model-name { font-size: 22px; font-weight: 700; margin-bottom: 3px; letter-spacing: -0.01em; color: #1a1a1a; }
+  .model-sub { font-size: 12px; color: #999; margin-bottom: 16px; }
+  .model-card ul { padding-left: 0; list-style: none; }
+  .model-card li {
+    font-size: 13px;
+    color: #555;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding-left: 12px;
+    position: relative;
+  }
+  .model-card li:last-child { border-bottom: none; }
+  .model-card li::before { content: '–'; position: absolute; left: 0; color: #ccc; top: 5px; font-size: 12px; }
+
+  /* SCREENSHOT BOX */
+  .sc-wrap { margin: 28px 0; }
+  .sc-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 8px;
+  }
+  .sc-box {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f9f9f9;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; margin: 32px 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f0f0f0;
+    align-items: flex-start;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #f0ecfa;
+    border: 1px solid #ddd5f5;
+    color: #7556A8;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: #1a1a1a; }
+  .step p { font-size: 13px; color: #777; line-height: 1.6; }
+  code {
+    background: #f0f0f0;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 12px;
+    font-family: 'SF Mono', monospace;
+    color: #555;
+  }
+
+  /* SKILLS GRID */
+  .skills-intro { font-size: 14px; color: #666; line-height: 1.7; margin-bottom: 32px; max-width: 580px; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .skill-card {
+    background: #f9f9f9;
+    border: 1px solid #ebebeb;
+    border-radius: 10px;
+    padding: 18px 16px;
+  }
+  .skill-card.ready {
+    background: #f5f2ff;
+    border-color: #ddd5f5;
+  }
+  .skill-status {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .skill-status.ready { color: #7556A8; }
+  .skill-status.soon { color: #bbb; }
+  .skill-emoji { font-size: 20px; margin-bottom: 8px; }
+  .skill-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #1a1a1a; }
+  .skill-card p { font-size: 12px; color: #777; line-height: 1.5; }
+
+  /* DOWNLOADS */
+  .dl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .dl-card {
+    border: 1px solid #ebebeb;
+    border-radius: 10px;
+    padding: 20px;
+    background: #f9f9f9;
+  }
+  .dl-card.brand { background: #f5f2ff; border-color: #ddd5f5; }
+  .dl-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #1a1a1a; }
+  .dl-card p { font-size: 12px; color: #777; line-height: 1.55; margin-bottom: 16px; }
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    color: #333;
+    background: #fff;
+    transition: all 0.15s;
+  }
+  .dl-btn:hover { background: #f0f0f0; }
+  .dl-card.brand .dl-btn { border-color: #c4b0eb; color: #7556A8; }
+  .dl-card.brand .dl-btn:hover { background: #ede8fa; }
+
+  /* CONTEXT */
+  .ctx-list { display: flex; flex-direction: column; gap: 10px; margin: 32px 0; }
+  .ctx-item {
+    display: flex;
+    gap: 14px;
+    background: #f9f9f9;
+    border: 1px solid #ebebeb;
+    border-radius: 10px;
+    padding: 16px 18px;
+    align-items: flex-start;
+  }
+  .ctx-item.warn { background: #fffbf0; border-color: #f0e0a0; }
+  .ctx-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .ctx-item h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; color: #1a1a1a; }
+  .ctx-item p { font-size: 12px; color: #777; line-height: 1.55; }
+
+  /* TIP */
+  .tip {
+    background: #f5f2ff;
+    border: 1px solid #ddd5f5;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+  .tip strong { color: #7556A8; }
+
+  /* H3 SUBHEAD */
+  h3.subhead {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    margin-top: 48px;
+    color: #1a1a1a;
+  }
+  .subhead-lead { font-size: 13px; color: #777; margin-bottom: 4px; }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 0;
+    border-top: 1px solid #ebebeb;
+    color: #bbb;
+    font-size: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 0 24px; }
+    nav { padding: 0 24px; }
+    .use-cases, .skills-grid { grid-template-columns: 1fr 1fr; }
+    .model-row, .dl-row { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 36px; }
+    h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Claude Guide — Creative Team</div>
+  <div class="nav-links">
+    <a href="#usecases">Use cases</a>
+    <a href="#models">Models</a>
+    <a href="#skills">Skills</a>
+    <a href="#context">Context</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Powtoon Creative Team</div>
+    <h1>Claude guide<br>for the creative team.</h1>
+    <p>What Claude can do for us, how to choose the right model, how to install our shared skills, and how to give it context so it actually knows what you're working on.</p>
+    <div class="hero-toc">
+      <a href="#usecases">🎬 What we can use it for</a>
+      <a href="#models">⚡ Choosing a model</a>
+      <a href="#skills">🧠 Our team skills</a>
+      <a href="#context">📁 Giving it context</a>
+    </div>
+  </div>
+
+  <!-- USE CASES -->
+  <div class="section" id="usecases">
+    <div class="section-num">01 — Use cases</div>
+    <h2>What we can use Claude for</h2>
+    <p class="lead">These aren't generic AI use cases. These are things that apply directly to what we do as a creative team at Powtoon.</p>
+
+    <div class="use-cases">
+      <div class="uc-card">
+        <div class="uc-icon">🎬</div>
+        <h3>Storyboarding</h3>
+        <p>Turn a brief into a scene-by-scene storyboard — timing, narration, on-screen text, visual direction. Cuts hours off the first draft.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon">✍️</div>
+        <h3>Scripts & copy</h3>
+        <p>Video scripts, ad copy, social captions, email subject lines — in Powtoon's voice with the brand skill active.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon">🔍</div>
+        <h3>Inspiration breakdown</h3>
+        <p>Drop in a reference image. Claude breaks down the visual style — camera, color, composition — and generates prompts to recreate it.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon">📣</div>
+        <h3>Marketing assets</h3>
+        <p>YouTube, LinkedIn, Facebook ad specs. Briefs, asset descriptions, CTA options — ready to take into production.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon">📁</div>
+        <h3>File & folder work</h3>
+        <p>Naming conventions, folder structures, organizing project files. The stuff that eats 20 minutes and shouldn't.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon">💬</div>
+        <h3>Slack & internal comms</h3>
+        <p>Draft updates to your manager, project summaries, responses to feedback. Faster than writing from scratch.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODELS -->
+  <div class="section" id="models">
+    <div class="section-num">02 — Choosing a model</div>
+    <h2>Sonnet for everything.<br>Opus when you need it.</h2>
+    <p class="lead">Claude has multiple models. They use different amounts of credits. Default to Sonnet — it handles 90% of what we do. Switch to Opus only when the task is genuinely complex.</p>
+
+    <div class="model-row">
+      <div class="model-card sonnet">
+        <div class="model-tag">Daily use ✓</div>
+        <div class="model-name">Sonnet 4.6</div>
+        <div class="model-sub">Most efficient for everyday tasks</div>
+        <ul>
+          <li>Writing copy, scripts, captions</li>
+          <li>Storyboard drafts from a brief</li>
+          <li>Brainstorming and feedback</li>
+          <li>Organizing files and folders</li>
+          <li>Slack messages and updates</li>
+          <li>Most things you'll do day-to-day</li>
+        </ul>
+      </div>
+      <div class="model-card opus">
+        <div class="model-tag">Heavy lifting only</div>
+        <div class="model-name">Opus 4.7</div>
+        <div class="model-sub">Most capable for ambitious work</div>
+        <ul>
+          <li>Long, complex documents</li>
+          <li>Multi-step tasks with many dependencies</li>
+          <li>When Sonnet isn't getting it right</li>
+          <li>Deep analysis or research</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sc-wrap">
+      <div class="sc-label">How to switch — click the model name at the bottom of the chat</div>
+      <div class="sc-box">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:20px 24px;background:#f9f9f9;">
+          <div style="background:#fff;border:1px solid #e0e0e0;border-radius:16px;padding:14px 18px 10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:14px;">
+            <div style="color:#bbb;font-size:15px;margin-bottom:12px;">How can I help you today?</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="width:28px;height:28px;border-radius:50%;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;color:#888;font-size:18px;font-weight:300;">+</div>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="display:flex;align-items:center;gap:5px;"><span style="font-size:14px;">🗂️</span><span style="font-size:13px;color:#555;font-weight:500;">Work in a project</span><span style="color:#aaa;font-size:11px;">∨</span></div>
+                <div style="display:flex;align-items:center;gap:4px;background:#f0f0f0;border-radius:7px;padding:5px 10px;cursor:pointer;"><span style="font-size:13px;color:#333;font-weight:600;">Sonnet 4.6</span><span style="color:#888;font-size:10px;">∨</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08);max-width:300px;">
+            <div style="padding:12px 16px;border-bottom:1px solid #f0f0f0;">
+              <div style="font-size:14px;font-weight:600;color:#1a1a1a;">Opus 4.7</div>
+              <div style="font-size:12px;color:#999;margin-top:1px;">Most capable for ambitious work</div>
+            </div>
+            <div style="padding:12px 16px;border-bottom:1px solid #f0f0f0;background:#fafafa;display:flex;justify-content:space-between;align-items:flex-start;">
+              <div><div style="font-size:14px;font-weight:600;color:#1a1a1a;">Sonnet 4.6</div><div style="font-size:12px;color:#999;margin-top:1px;">Most efficient for everyday tasks</div></div>
+              <div style="color:#5b7ef8;font-size:15px;margin-top:2px;">✓</div>
+            </div>
+            <div style="padding:12px 16px;border-bottom:1px solid #f0f0f0;">
+              <div style="font-size:14px;font-weight:600;color:#1a1a1a;">Haiku 4.5</div>
+              <div style="font-size:12px;color:#999;margin-top:1px;">Fastest for quick answers</div>
+            </div>
+            <div style="padding:12px 16px;background:#f7f7f7;display:flex;justify-content:space-between;align-items:center;">
+              <div><div style="font-size:14px;color:#999;">Adaptive thinking</div><div style="font-size:12px;color:#bbb;margin-top:1px;">Thinks for more complex tasks</div></div>
+              <div style="width:34px;height:18px;background:#ddd;border-radius:100px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip"><strong>Default rule:</strong> The app starts on Sonnet. Leave it there. Only switch to Opus if you're genuinely hitting a wall with the output quality.</div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section" id="skills">
+    <div class="section-num">03 — Skills</div>
+    <h2>Our team skills</h2>
+    <p class="lead">Skills are pre-loaded instructions that teach Claude how to behave for a specific task. Install once, and Claude already knows — no need to re-explain the brand or the format every time.</p>
+
+    <p class="skills-intro">We're building a library of skills specifically for our team. We share them, use them, and improve them as we go. When we learn something new about how Claude should handle a task, we update the skill and everyone benefits.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card ready">
+        <span class="skill-status ready">✓ Ready to install</span>
+        <div class="skill-emoji">🎨</div>
+        <h3>Powtoon Brand</h3>
+        <p>Full brand guidelines — colors, typography, voice, visual style, messaging. Applies automatically to anything Powtoon-related.</p>
+      </div>
+      <div class="skill-card ready">
+        <span class="skill-status ready">✓ Fill in & install</span>
+        <div class="skill-emoji">👤</div>
+        <h3>About Me</h3>
+        <p>Your personal context — role, projects, tools, tone. Claude always has your background without you repeating it.</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-status soon">Coming soon</span>
+        <div class="skill-emoji">🔍</div>
+        <h3>Inspiration Breakdown</h3>
+        <p>Drop in a visual you like. Claude breaks it down like a director — camera, color, depth, composition — and generates prompts to recreate the style.</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-status soon">Coming soon</span>
+        <div class="skill-emoji">🎬</div>
+        <h3>Storyboarding</h3>
+        <p>Brief to full storyboard. Scene structure, timing, narration, on-screen text, and visual direction.</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-status soon">Coming soon</span>
+        <div class="skill-emoji">📣</div>
+        <h3>Marketing Assets</h3>
+        <p>YouTube, LinkedIn, Facebook ad briefs. Asset specs, CTA options, and Powtoon brand baked in.</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-status soon">Coming soon</span>
+        <div class="skill-emoji">✍️</div>
+        <h3>Copy for Marketing</h3>
+        <p>Captions, scripts, headlines, CTAs — in Powtoon's voice. Knows the brand, knows the audience.</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-status soon">Coming soon</span>
+        <div class="skill-emoji">🎙️</div>
+        <h3>Video Script Writing</h3>
+        <p>Full structured scripts with VO, on-screen text, and scene direction. The writing layer before you go visual.</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-status soon">Coming soon</span>
+        <div class="skill-emoji">📂</div>
+        <h3>Asset Naming & Org</h3>
+        <p>Consistent file naming, folder structures, version control. Keeps projects clean across the whole team.</p>
+      </div>
+    </div>
+
+    <!-- HOW TO INSTALL -->
+    <h3 class="subhead">How to install a skill</h3>
+    <p class="subhead-lead">Two skills are ready now. Here's where to find the install flow in the app.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Download the skill file below</h3>
+          <p>Skill files end in <code>.skill</code>. Save it anywhere on your computer.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Open the app → switch to Cowork tab → click Customize</h3>
+          <p>In the left sidebar, go to the Cowork tab. At the bottom you'll see Customize — click it.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Click Skills on the left</h3>
+          <p>This opens your skills panel where all installed skills are listed.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Click the + button → Create skill → install your file</h3>
+          <p>A small dropdown appears. Choose Create skill, then select your <code>.skill</code> file from your computer.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR SCREENSHOT -->
+    <div class="sc-wrap">
+      <div class="sc-label">Step 2 — Cowork sidebar. Click Customize at the bottom.</div>
+      <div class="sc-box" style="max-width:240px;">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;">
+          <div style="background:#f5f5f5;padding:9px 12px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #e8e8e8;">
+            <div style="width:11px;height:11px;border-radius:50%;background:#ff5f57;"></div>
+            <div style="width:11px;height:11px;border-radius:50%;background:#ffbd2e;"></div>
+            <div style="width:11px;height:11px;border-radius:50%;background:#28c840;"></div>
+            <div style="width:16px;"></div>
+            <div style="font-size:11px;color:#aaa;">□ 🔍</div>
+          </div>
+          <div style="padding:10px 0;background:#fafafa;">
+            <div style="display:flex;gap:3px;margin:0 8px 10px;background:#efefef;border-radius:7px;padding:3px;">
+              <div style="flex:1;text-align:center;font-size:11px;padding:3px;color:#888;">💬 Chat</div>
+              <div style="flex:1;text-align:center;font-size:11px;padding:3px;background:#fff;border-radius:5px;color:#1a1a1a;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,0.07);">☰ Cowork</div>
+              <div style="flex:1;text-align:center;font-size:11px;padding:3px;color:#888;">&lt;/&gt; Code</div>
+            </div>
+            <div style="padding:7px 14px;font-size:13px;color:#555;display:flex;align-items:center;gap:7px;">+ New task</div>
+            <div style="padding:7px 14px;font-size:13px;color:#555;display:flex;align-items:center;gap:7px;">🗂️ Projects</div>
+            <div style="padding:7px 14px;font-size:13px;color:#555;display:flex;align-items:center;gap:7px;">🕐 Scheduled</div>
+            <div style="padding:7px 14px;font-size:13px;color:#555;display:flex;align-items:center;gap:7px;">⚡ Live artifacts</div>
+            <div style="padding:7px 14px;font-size:13px;color:#1a1a1a;font-weight:700;display:flex;align-items:center;gap:7px;background:#ede8fa;border-radius:6px;margin:2px 6px;">🎒 Customize</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMIZE SCREENSHOT -->
+    <div class="sc-wrap">
+      <div class="sc-label">Step 3 — Click Skills on the left side of the Customize panel.</div>
+      <div class="sc-box">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;min-height:220px;">
+          <div style="width:180px;border-right:1px solid #efefef;padding:12px 0;background:#fafafa;flex-shrink:0;">
+            <div style="background:#ebebeb;border-radius:7px;margin:0 7px 12px;padding:9px 11px;display:flex;align-items:center;gap:7px;font-weight:700;color:#1a1a1a;font-size:13px;">☰ Skills</div>
+            <div style="padding:8px 14px;font-size:13px;color:#888;display:flex;align-items:center;gap:7px;">⊞ Connectors</div>
+            <div style="margin-top:10px;">
+              <div style="font-size:10px;color:#bbb;padding:5px 14px;font-weight:700;letter-spacing:0.06em;display:flex;justify-content:space-between;">PERSONAL PLUGINS <span style="font-size:16px;color:#ccc;font-weight:300;">+</span></div>
+              <div style="padding:7px 14px;font-size:13px;color:#777;display:flex;align-items:center;gap:7px;">✦ Figma</div>
+              <div style="padding:7px 14px;font-size:13px;color:#777;display:flex;align-items:center;gap:7px;">✦ Pdf viewer</div>
+              <div style="padding:7px 14px;font-size:13px;color:#777;display:flex;align-items:center;gap:7px;">✦ Design</div>
+              <div style="padding:7px 14px;font-size:13px;color:#777;display:flex;align-items:center;gap:7px;">✦ Adobe for creativity</div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:flex-start;padding:24px;flex-direction:column;align-items:flex-start;">
+            <div style="font-size:22px;margin-bottom:8px;">🎒</div>
+            <div style="font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:4px;">Customize Claude</div>
+            <div style="font-size:13px;color:#999;margin-bottom:18px;">Skills, connectors, and plugins shape how Claude works with you.</div>
+            <div style="border:1px solid #e8e8e8;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;background:#fff;width:100%;margin-bottom:8px;">
+              <span style="font-size:18px;color:#888;">⊞</span><div><div style="font-size:13px;font-weight:600;color:#1a1a1a;">Connect your apps</div><div style="font-size:12px;color:#aaa;">Let Claude read and write to your tools.</div></div>
+            </div>
+            <div style="border:1px solid #e8e8e8;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;background:#fff;width:100%;">
+              <span style="font-size:18px;color:#888;">☰</span><div><div style="font-size:13px;font-weight:600;color:#1a1a1a;">Create new skills</div><div style="font-size:12px;color:#aaa;">Teach Claude your processes and expertise.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS PANEL SCREENSHOT -->
+    <div class="sc-wrap">
+      <div class="sc-label">Step 4 — Skills panel. Click + then "Create skill" to install your file.</div>
+      <div class="sc-box">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;min-height:240px;">
+          <div style="width:210px;border-right:1px solid #efefef;padding:12px 0;flex-shrink:0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 13px 10px;"><span style="font-size:15px;font-weight:700;color:#1a1a1a;">Skills</span><div style="display:flex;gap:8px;color:#aaa;font-size:15px;">🔍 <span style="font-size:19px;font-weight:300;color:#555;cursor:pointer;">+</span></div></div>
+            <div style="font-size:10px;color:#bbb;padding:3px 13px 5px;font-weight:700;">∨ Personal skills</div>
+            <div style="display:flex;align-items:center;gap:7px;padding:7px 13px;background:#f0f0f0;font-size:13px;font-weight:600;color:#1a1a1a;"><span style="color:#888;font-size:14px;">☰</span> powtoon-brand</div>
+            <div style="padding:3px 13px 3px 26px;font-size:11px;color:#aaa;">SKILL.md</div>
+            <div style="padding:3px 13px 3px 26px;font-size:11px;color:#aaa;">☐ references ›</div>
+            <div style="display:flex;align-items:center;gap:7px;padding:7px 13px;font-size:13px;color:#777;"><span style="font-size:14px;color:#aaa;">☰</span> canvas-design</div>
+            <div style="display:flex;align-items:center;gap:7px;padding:7px 13px;font-size:13px;color:#777;"><span style="font-size:14px;color:#aaa;">☰</span> skill-creator</div>
+          </div>
+          <div style="position:relative;flex:1;">
+            <div style="position:absolute;top:16px;left:16px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.09);overflow:hidden;width:190px;z-index:10;">
+              <div style="display:flex;align-items:center;gap:7px;padding:11px 13px;font-size:13px;color:#333;border-bottom:1px solid #f0f0f0;">🗂️ Browse skills</div>
+              <div style="display:flex;align-items:center;gap:7px;padding:11px 13px;font-size:13px;color:#333;font-weight:600;"><span style="font-size:15px;font-weight:300;">+</span> Create skill <span style="margin-left:auto;color:#ccc;">›</span></div>
+            </div>
+            <div style="padding:16px 18px;padding-top:130px;">
+              <div style="font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:5px;">powtoon-brand</div>
+              <div style="font-size:11px;color:#bbb;margin-bottom:10px;">Added by you · May 3, 2026 · Auto trigger</div>
+              <div style="font-size:12px;color:#777;line-height:1.6;">Powtoon brand reference skill. Applies automatically to anything Powtoon-related.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOWNLOADS -->
+    <div class="dl-row">
+      <div class="dl-card brand">
+        <h3>🎨 Powtoon Brand Skill</h3>
+        <p>Ready to install. Loads the full brand guidelines automatically whenever you're working on anything Powtoon-related.</p>
+        <a class="dl-btn" href="powtoon-brand.skill" download>⬇ Download skill</a>
+      </div>
+      <div class="dl-card">
+        <h3>👤 About Me Template</h3>
+        <p>Fill this in with your info — role, projects, tools, tone. Send it to Yagel and he'll package it as a <code>.skill</code> file for you.</p>
+        <a class="dl-btn" href="about-me-template.md" download>⬇ Download template</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXT -->
+  <div class="section" id="context">
+    <div class="section-num">04 — Giving Claude context</div>
+    <h2>Share a folder so Claude knows what you're working on.</h2>
+    <p class="lead">Claude can read files from your computer — but only from folders you explicitly give it access to. The more relevant the folder, the better it works.</p>
+
+    <div class="sc-wrap">
+      <div class="sc-label">Click the + button in the chat → then "Add folder"</div>
+      <div class="sc-box" style="max-width:280px;">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f9f9f9;padding:14px 18px;">
+          <div style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+            <div style="padding:11px 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #f0f0f0;"><span style="font-size:17px;">📎</span><span style="font-size:13px;color:#333;">Add files or photos</span></div>
+            <div style="padding:11px 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #f0f0f0;background:#f5f2ff;"><span style="font-size:17px;">📁</span><span style="font-size:13px;color:#1a1a1a;font-weight:600;">Add folder</span></div>
+            <div style="padding:11px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f0f0;"><div style="display:flex;align-items:center;gap:9px;"><span style="font-size:17px;">☰</span><span style="font-size:13px;color:#333;">Skills</span></div><span style="color:#ccc;font-size:12px;">›</span></div>
+            <div style="padding:11px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f0f0;"><div style="display:flex;align-items:center;gap:9px;"><span style="font-size:17px;">⊞</span><span style="font-size:13px;color:#333;">Connectors</span></div><span style="color:#ccc;font-size:12px;">›</span></div>
+            <div style="padding:11px 15px;display:flex;align-items:center;justify-content:space-between;"><div style="display:flex;align-items:center;gap:9px;"><span style="font-size:17px;">✦</span><span style="font-size:13px;color:#333;">Plugins</span></div><span style="color:#ccc;font-size:12px;">›</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctx-list">
+      <div class="ctx-item">
+        <div class="ctx-icon">📁</div>
+        <div>
+          <h4>Your active project folder</h4>
+          <p>Whatever you're working on — storyboard files, briefs, scripts, references. Claude reads it directly instead of starting blind.</p>
+        </div>
+      </div>
+      <div class="ctx-item">
+        <div class="ctx-icon">📋</div>
+        <div>
+          <h4>Brief or feedback documents</h4>
+          <p>If marketing or product sent you a brief, share the folder. Claude reads it and works from it — no copy-pasting into chat.</p>
+        </div>
+      </div>
+      <div class="ctx-item">
+        <div class="ctx-icon">🎨</div>
+        <div>
+          <h4>Inspiration references</h4>
+          <p>A folder of saved images or screenshots. Claude analyzes them and describes style, color, composition — useful with the Inspiration Breakdown skill.</p>
+        </div>
+      </div>
+      <div class="ctx-item warn">
+        <div class="ctx-icon">⚠️</div>
+        <div>
+          <h4>Don't share your whole Desktop or Downloads</h4>
+          <p>Too much noise. Share the project folder, not your whole computer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip"><strong>One folder at a time.</strong> You can change the active folder anytime. Start with the most relevant one for the task at hand.</div>
+  </div>
+
+  <footer>
+    Put together by Yagel · Powtoon Creative Team · 2026
+  </footer>
+
+</div><!-- end .page -->
+</body>
+</html>
